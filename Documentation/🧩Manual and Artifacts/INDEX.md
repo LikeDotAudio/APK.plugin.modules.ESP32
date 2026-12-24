@@ -8,5 +8,6 @@ How to use it and how it is built.
 | Page | What |
 |---|---|
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Architecture — DATA.ESP32 |
+| [INTERFACES.md](INTERFACES.md) | APK.plugin.modules.ESP32 — interfaces and deployment |
 | [SMOKE.md](SMOKE.md) | Smoke test — DATA.ESP32 |
 <!-- /wiki:index -->
