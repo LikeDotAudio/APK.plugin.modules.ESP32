@@ -68,3 +68,13 @@ The source holds these names. Each one is not a contract, for the reason given.
 |---|---|---|
 | `APK.audio/Gui/Chat/Message` | `SRC/ocabin/src/reader.rs:292` | test value: a topic that the unit test expects `in_contract` to refuse |
 | `APK.audio/System/BareMetal/ESP32_Beskar2d2/telemetry` | `SRC/src/lib.rs:64` | test value: the `mqtt_agent.py --demo` device, which the unit test expects no manifest to bind |
+
+## Widget kinds and fields in the manifests
+
+The 124 manifests use four widgets more than `_Label` and `_ValueBox`: `_SmartToggle`, `_GuiActuator`, `_SmartKnob` (the `setpoint` field) and `_SmartMeter` (the `level` field). Control field sets: `enable`, `invoke` (with an optional `setpoint` or `level`), or `level` alone. Every `Telemetry` table has the headers `node`, `key`, `value`, `unit`, `quality`, `last_seen`. Topics of control widgets are the module topic plus `/enable` or `/command` (for example `SRC/AUDIO/AUDIO.json:61`, `:101`). Toggle options are `ON` and `OFF`.
+
+## Audit coverage
+
+Read for this audit (comment-only and blank lines and test modules skipped): `README.md`, `SRC/Cargo.toml`, `SRC/build.rs`, `SRC/src/{lib,main}.rs`, `SRC/ocabin/Cargo.toml`, `SRC/ocabin/src/{lib,build,reader}.rs`, and as samples `SRC/ESP32.json`, `SRC/AUDIO/AUDIO.json`, `SRC/OTA/HTTP OTA/HTTP OTA.json`, `SRC/IDENTITY/Heartbeat/Heartbeat.json`. A script read all 124 manifests for keys, widget types, headers, phases and live topics.
+
+Not read line by line: the other 120 manifest JSON files (bulk data). Also not read: lock files and test modules.
