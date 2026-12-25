@@ -41,12 +41,12 @@ here adds no `COPY` line anywhere. No new repository (the owner's rule).
 | Crate | Takes `apkaudio-ocabin` by |
 |---|---|
 | DATA.ESP32 | `path = "ocabin"` — inside its own repository |
-| DATA.NETWORK | `git = APK.plugin.modules.ESP32, rev = …`; inside the engine workspace its `[patch]` resolves it to `members/DATA.ESP32/ocabin` |
-| DATA.NTP, DATA.PI | `git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", rev = …` (own workspaces); a locally generated, git-excluded `SRC/.cargo/config.toml` patches it (and the SDK) to the local checkout, per `.apk.scripts/plugin_standalone.py` |
+| DATA.NETWORK | `git = APK.plugin.modules.ESP32, tag = "esp32-v2.5.0"`; inside the engine workspace its `[patch]` resolves it to `members/DATA.ESP32/ocabin` |
+| DATA.NTP, DATA.PI | `git = "https://github.com/LikeDotAudio/APK.plugin.modules.ESP32", tag = "esp32-v2.5.0"` (own workspaces); a locally generated, git-excluded `SRC/.cargo/config.toml` patches it (and the SDK) to the local checkout, per `.apk.scripts/plugin_standalone.py` |
 
-A rule change: edit `SRC/ocabin`, commit, then bump the `rev` in DATA.NTP and
-DATA.PI (NETWORK follows the engine `[patch]`). The contracts come from the
-SDK by `tag = "sdk-v0.7"` (here and in all three siblings); that tag carries
+A rule change: edit `SRC/ocabin`, commit, tag a release, then bump the tag in DATA.NETWORK,
+DATA.NTP and DATA.PI. The contracts come from the
+SDK by `tag = "sdk-v2.5"` (here and in all three siblings); that tag carries
 the NETWORK and NTP targets, so each tree's tests build standalone.
 
 ## A manifest
