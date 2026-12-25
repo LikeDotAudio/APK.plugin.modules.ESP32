@@ -1,5 +1,7 @@
 # Contracts — DATA.ESP32
 
+Every entry, one by one: [Manifest tables](COMMAND-TABLES.md).
+
 ← [Wiki home](../README.md)
 
 ## Manifest file format (schema version 1)
