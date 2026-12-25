@@ -59,3 +59,12 @@ The build script reads `CARGO_MANIFEST_DIR` and `OUT_DIR` (`SRC/ocabin/src/build
 ## Dependencies and standards
 
 `apkaudio-contracts` tag `sdk-v2.5` (topic grammar, `SRC/ocabin/Cargo.toml`). AES70 class names. Release tags of this repository (`esp32-v*`) are what `DATA.NETWORK`, `DATA.NTP` and `DATA.PI` depend on.
+
+## Names in the source that are not contracts
+
+The source holds these names. Each one is not a contract, for the reason given.
+
+| Name | File and line | Why |
+|---|---|---|
+| `APK.audio/Gui/Chat/Message` | `SRC/ocabin/src/reader.rs:292` | test value: a topic that the unit test expects `in_contract` to refuse |
+| `APK.audio/System/BareMetal/ESP32_Beskar2d2/telemetry` | `SRC/src/lib.rs:64` | test value: the `mqtt_agent.py --demo` device, which the unit test expects no manifest to bind |
