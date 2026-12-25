@@ -52,6 +52,10 @@ Root `APK.audio/System/BareMetal/ESP32/{node}`. Live topics, published by firmwa
 
 The test `a_node_announcement_binds_to_its_manifest` (`SRC/src/lib.rs`) holds that exactly these nine are live. The firmware tool `APK_PARITY=1 tools/check_bus_topics.py <DATA.ESP32/SRC>` holds the other side.
 
+The `mqtt_agent.py --demo` device under `APK.audio/System/BareMetal/ESP32_Beskar2d2` is a different target. No manifest binds to it (`SRC/src/lib.rs:64`).
+
+The build script reads `CARGO_MANIFEST_DIR` and `OUT_DIR` (`SRC/ocabin/src/build.rs:64-73`).
+
 ## Dependencies and standards
 
 `apkaudio-contracts` tag `sdk-v2.5` (topic grammar, `SRC/ocabin/Cargo.toml`). AES70 class names. Release tags of this repository (`esp32-v*`) are what `DATA.NETWORK`, `DATA.NTP` and `DATA.PI` depend on.
